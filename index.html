@@ -837,7 +837,8 @@ if(rt){[0,1].forEach(function(copy){REVIEWS.forEach(function(v){
 })})}
 
 /* social and contact icons: fill in your real links here */
-var LINKS={linkedin:'',instagram:'',mail:'',phone:''};
+var LINKS={https://www.linkedin.com/company/u-square-technology/:'',https://www.instagram.com/usquaretechnology/:'',	
+service@usquaretechnology.com:'',phone:''};
 document.querySelectorAll('.soc a[data-s]').forEach(function(a){
   var s=a.getAttribute('data-s'),v=LINKS[s];if(!v)return;
   if(s==='mail')a.href='mailto:'+v;else if(s==='phone')a.href='tel:'+v;else{a.href=v;a.target='_blank';a.rel='noopener'}
