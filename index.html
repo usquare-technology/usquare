@@ -3656,7 +3656,7 @@
                     d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" />
                 </svg></div>
               <h3>Phone</h3>
-              <p><span class="ph">[Your phone number]</span></p>
+              <p><a href="tel:+13127357062" style="color:inherit;text-decoration:none">+1 (312) 735 7062</a><br><a href="tel:+14125195816" style="color:inherit;text-decoration:none">+1 (412) 519-5816</a></p>
             </article>
             <article class="card c2 rv">
               <div class="ico"><svg viewBox="0 0 24 24">
@@ -3664,7 +3664,7 @@
                   <path d="M3 7l9 6 9-6" />
                 </svg></div>
               <h3>Email</h3>
-              <p><span class="ph">[you@yourcompany.com]</span></p>
+              <p><a href="mailto:service@usquaretechnology.com" style="color:inherit;text-decoration:none">service@usquaretechnology.com</a></p>
             </article>
             <article class="card c3 rv">
               <div class="ico"><svg viewBox="0 0 24 24">
@@ -3672,7 +3672,7 @@
                   <circle cx="12" cy="10" r="2.5" />
                 </svg></div>
               <h3>Office</h3>
-              <p><span class="ph">[Street, city, state, ZIP]</span></p>
+              <p>Branchburg, New Jersey 08876</p>
             </article>
           </div>
         </div>
@@ -3910,7 +3910,7 @@
           a: 'We offer three candidate support plans: Basic (resume modification, job application support, interview scheduling), Advance (adds interview preparation and support) and Bonus. Open ' + P + ' and tap Know more on any plan to see its payment structure.'
         },
         { id: 'train', q: 'Do you provide training?', w: 3, k: [/train/, /session/], a: 'Yes. Our training includes a resume session and a technical session that build a basic understanding of your resume and the role.' },
-        { id: 'contact', q: null, w: 2, k: [/contact/, /phone/, /e-?mail/, /\bcall\b/, /reach/, /address/, /office/], a: 'You can reach our team through the ' + C + '.' },
+        { id: 'contact', q: null, w: 2, k: [/contact/, /phone/, /e-?mail/, /\bcall\b/, /reach/, /address/, /office/], a: 'Call +1 (312) 735 7062 or +1 (412) 519-5816, email service@usquaretechnology.com, or visit the ' + C + '. Our office is in Branchburg, New Jersey 08876.' },
         { id: 'svc', q: null, w: 1, k: [/services?/, /what do you do/, /who are you/, /about/, /company/], a: 'U Square Technology offers IT staffing, bench sales recruitment, talent solutions, training and interview preparation. See <a href="#services">Services</a> for details.' },
         { id: 'hi', q: null, w: 5, k: [/^(hi|hello|hey|good (morning|afternoon|evening))\b/], a: 'Hi! Ask me about visas, roles, bench sales, plans or how to get started.' },
         { id: 'thx', q: null, w: 5, k: [/thank/], a: 'You are welcome! Anything else I can help with?' }
@@ -3986,13 +3986,60 @@
       var LINKS = {
         linkedin: 'https://www.linkedin.com/company/u-square-technology/',
         instagram: 'https://www.instagram.com/usquaretechnology/',
-        mail: 'mailto:service@usquaretechnology.com',
-        phone: ''
+        mail: 'service@usquaretechnology.com',
+        phone: '+13127357062'
       };
       document.querySelectorAll('.soc a[data-s]').forEach(function (a) {
         var s = a.getAttribute('data-s'), v = LINKS[s]; if (!v) return;
         if (s === 'mail') a.href = 'mailto:' + v; else if (s === 'phone') a.href = 'tel:' + v; else { a.href = v; a.target = '_blank'; a.rel = 'noopener' }
       });
+
+      /* email and phone icons: show a small card with the details (works even without a mail or calling app) */
+      var CONTACT = {
+        mail: { title: 'Email us', items: [{ t: 'service@usquaretechnology.com', h: 'mailto:service@usquaretechnology.com' }] },
+        phone: { title: 'Call us', items: [{ t: '+1 (312) 735 7062', h: 'tel:+13127357062' }, { t: '+1 (412) 519-5816', h: 'tel:+14125195816' }] }
+      };
+      var cst = document.createElement('style');
+      cst.textContent = '.cpop{position:fixed;z-index:9999;min-width:250px;background:#fff;color:#1a202c;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px 16px;font-size:.95rem;line-height:1.4}' +
+        '.cpop b{display:block;margin-bottom:8px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#4a5568}' +
+        '.cpop .cr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0}' +
+        '.cpop a{color:#1a202c;font-weight:600;text-decoration:none}.cpop a:hover{text-decoration:underline}' +
+        '.cpop button{border:1px solid #cbd5e0;background:#f7fafc;color:#1a202c;border-radius:6px;padding:3px 9px;font-size:.8rem;cursor:pointer}' +
+        '.cpop .addr{margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;color:#4a5568;font-size:.85rem}';
+      document.head.appendChild(cst);
+      var pop = null, popFor = null;
+      function closePop() { if (pop) { pop.remove(); pop = null; popFor = null } }
+      function openPop(a, kind) {
+        closePop();
+        var c = CONTACT[kind]; pop = document.createElement('div'); pop.className = 'cpop'; pop.setAttribute('role', 'dialog'); popFor = a;
+        var h = document.createElement('b'); h.textContent = c.title; pop.appendChild(h);
+        c.items.forEach(function (it) {
+          var r = document.createElement('div'); r.className = 'cr';
+          var l = document.createElement('a'); l.href = it.h; l.textContent = it.t;
+          var cp = document.createElement('button'); cp.type = 'button'; cp.textContent = 'Copy';
+          cp.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var done = function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy' }, 1500) };
+            if (navigator.clipboard) navigator.clipboard.writeText(it.t).then(done, function () { });
+          });
+          r.appendChild(l); r.appendChild(cp); pop.appendChild(r);
+        });
+        var ad = document.createElement('div'); ad.className = 'addr'; ad.textContent = 'Branchburg, New Jersey 08876'; pop.appendChild(ad);
+        document.body.appendChild(pop);
+        var rc = a.getBoundingClientRect(), w = pop.offsetWidth;
+        pop.style.top = (rc.bottom + 8) + 'px';
+        pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.right - w)) + 'px';
+        if (rc.bottom + 8 + pop.offsetHeight > innerHeight) pop.style.top = Math.max(8, rc.top - pop.offsetHeight - 8) + 'px';
+      }
+      document.querySelectorAll('.soc a[data-s="mail"], .soc a[data-s="phone"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          if (popFor === a) closePop(); else openPop(a, a.getAttribute('data-s'));
+        });
+      });
+      document.addEventListener('click', function (e) { if (pop && !pop.contains(e.target)) closePop() });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop() });
+      addEventListener('scroll', closePop, { passive: true }); addEventListener('resize', closePop);
     })();
   </script>
   <script>
